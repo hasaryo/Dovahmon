@@ -1,0 +1,1 @@
+Catch, keep, and summon up to 10 rideable dragons—vanilla or modded—with zero ESPs. Tame a dragon, press K to pocket it, and call it back anytime outdoors to ride or fight. Includes Permadeath and Faint + Cooldown modes, quest-dragon protection, and optional SKSE Menu Framework settings.

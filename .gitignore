@@ -1,0 +1,19 @@
+# dot folders
+.cache/
+.vs/
+.vscode/
+.xmake/
+
+# build & output folders
+build/
+vs*/
+
+# binaries & logs
+*.dll
+*.pdb
+*.pex
+*.log
+compile_commands.json
+
+# release archives
+final/

@@ -1,0 +1,109 @@
+[center][b][size=5]Dovahmon[/size][/b][/center]
+[center][/center]
+[center][i]Bend a dragon's will. Pocket it. Call it back whenever you want a ride, or air support.[/i][/center]
+[center][/center]
+[center]You spend three words of Bend Will taming a Legendary Dragon, ride it for five minutes, hop off, and watch it fly into the sunset forever. Why let a perfectly good dragon go to waste?[/center]
+
+[b]Dovahmon[/b] turns Skyrim's dragons into a 10-slot pocket roster. Tame a dragon, press [b]K[/b], and capture it straight out of the sky. Next time you want to cross the map or burn a bandit fort to the ground, call it back—it lands right in front of you, already tamed and ready to ride.
+
+[line]
+
+[size=4][b]How It Works[/b][/size]
+Press [b]K[/b] (rebindable) to open a quick native menu. It only shows what makes sense right now:
+[list]
+[*][b]Capture [i]<name>[/i]:[/b] Pockets the friendly dragon under your crosshair—or the nearest one nearby. Story, quest, and conjured dragons are off-limits by default.[/*]
+[*][b]Summon Dragon:[/b] Pick a dragon from your 10-slot roster. It touches down on a clear patch of ground nearby, tamed through vanilla Bend Will and ready to mount. Outdoors only, one out at a time.[/*]
+[*][b]Recall [i]<name>[/i]:[/b] Pulls your active dragon back into your collection from anywhere—even from inside a dungeon (just dismount first).[/*]
+[*][b]Release Dragon:[/b] Frees up a slot for good when you find something bigger.[/*]
+[/list]
+[line]
+
+[size=4][b]Play Your Way: Permadeath or Faint + Cooldown[/b][/size]
+[list]
+[*][b]Permadeath (Default):[/b] Real stakes. If your summoned dragon falls in battle, it's gone from your roster for good—leaving its corpse, soul, and loot behind.[/*]
+[*][b]Faint + Cooldown:[/b] Flip [font=Courier New]bPermadeath[/font] off for classic monster-catcher rules. Your dragon can't die (and carries no loot to farm). When beaten, it faints, snaps back into your collection, and rests for [font=Courier New]fDefeatCooldownSeconds[/font] (default 120s—waiting or sleeping shortens it, just like a shout cooldown).[/*]
+[/list]
+[line]
+
+[size=4][b]Features[/b][/size]
+[list]
+[*][b]Collect Modded Dragons Too:[/b] Saves each dragon's source plugin and FormID, so every custom or overhauled dragon keeps its exact variant when summoned. Dragons marked [font=Courier New]Protected[/font] by overhauls are still fair game.[/*]
+[*][b]Won't Wreck Your Quests:[/b] Automatically refuses story, unique, essential, and quest dragons (Paarthurnax, Odahviing, Alduin, Mirmulnir, modded bosses...) plus conjured dragons, and logs why in [font=Courier New]Dovahmon.log[/font]. Want to break the rules anyway? Toggle [font=Courier New]bAllowUniqueCapture[/font] at your own risk (conjured dragons are always refused).[/*]
+[*][b]Lands Cleanly, Travels Everywhere:[/b] Scans for flat, dry, unobstructed ground before spawning. Works across Skyrim, Solstheim, Blackreach, the Forgotten Vale, the Soul Cairn, Apocrypha, and open modded worldspaces—and automatically adds modded lands to vanilla's Bend Will list so you can ride there too.[/*]
+[*][b]Live In-Game Settings:[/b] Have [b]SKSE Menu Framework[/b]? Adjust every setting and rebind your menu key live under [b]Dovahmon > Settings[/b]. No restart needed.[/*]
+[*][b]Zero ESP:[/b] Just an SKSE DLL, an INI, and a tiny helper script ([font=Courier New]DovahmonUtil.pex[/font]). Touches zero vanilla records, and saves your roster in the SKSE co-save.[/*]
+[*][b]Ready for Translations:[/b] English is built in, Brazilian Portuguese (PT-BR) is available in [url=https://www.nexusmods.com/skyrimspecialedition/mods/207047]Dovahmon PT-BR[/url], and [font=Courier New]Dovahmon_Translation_Template.ini[/font] is included if you want to translate it.[/*]
+[/list]
+[line]
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*][b]Skyrim Anniversary Edition (1.6.x):[/b] Built and tested on [b]1.6.1170[/b].[/*]
+[*][b]Dawnguard[/b] and [b]Dragonborn[/b] (included in every SE/AE copy)[/*]
+[*][b]SKSE64[/b] (matching your game version)[/*]
+[*][b][url=https://www.nexusmods.com/skyrimspecialedition/mods/32444]Address Library for SKSE Plugins[/url][/b][/*]
+[*][b]Optional:[/b] [url=https://www.nexusmods.com/skyrimspecialedition/mods/120352]SKSE Menu Framework[/url] for the in-game settings menu[/*]
+[/list]
+[line]
+
+[size=4][b]Installation & Uninstallation[/b][/size]
+[list=1]
+[*]Install with Mod Organizer 2 or Vortex.[/*]
+[*]Confirm [font=Courier New]SKSE\Plugins\Dovahmon.dll[/font], [font=Courier New]SKSE\Plugins\Dovahmon.ini[/font], and [font=Courier New]Scripts\DovahmonUtil.pex[/font] are in place.[/*]
+[*]Optional: install a translation file (such as PT-BR) if you want another language.[/*]
+[/list]
+[b]Mid-Save Safe:[/b] Drop it into an existing playthrough anytime. [b]Before uninstalling, recall your active dragon[/b] so it's cleanly removed and released from Bend Will.
+
+[line]
+
+[size=4][b]Configuration[/b][/size]
+Edit [font=Courier New]Data\SKSE\Plugins\Dovahmon.ini[/font] or tweak everything live in [b]SKSE Menu Framework (Dovahmon > Settings)[/b]:
+[list]
+[*][font=Courier New]iMenuKey[/font]: DirectX scan code for the menu key (default: [font=Courier New]37[/font] = [b]K[/b]).[/*]
+[*][font=Courier New]fCaptureRange[/font]: Search radius for nearby friendly dragons when none is under your crosshair (default: [font=Courier New]6000[/font]).[/*]
+[*][font=Courier New]bAllowUniqueCapture[/font]: [font=Courier New]false[/font] (default) protects story, named, essential, and quest dragons. Set [font=Courier New]true[/font] at your own risk—capturing a quest dragon can break its quest permanently, so save first. Conjured dragons are always refused.[/*]
+[*][font=Courier New]bPermadeath[/font]: [font=Courier New]true[/font] (default) = mortal dragons, lost on death with soul and loot intact. [font=Courier New]false[/font] = Faint + Cooldown mode.[/*]
+[*][font=Courier New]fDefeatCooldownSeconds[/font]: Real-time seconds a fainted dragon rests before you can call it again (default: [font=Courier New]120.0[/font], Faint + Cooldown only).[/*]
+[/list]
+[line]
+
+[size=4][b]Compatibility & Good to Know[/b][/size]
+[list]
+[*][b]Dragon Riding Overhauls:[/b] Summoned dragons go through vanilla's Bend Will quest ([font=Courier New]DLC2TameDragon[/font]), so riding overhauls built on vanilla Bend Will work right out of the box. Just like vanilla, a tamed dragon eventually flies off after an in-game hour (staying friendly)—summon it again to bring it back.[/*]
+[*][b]No-Fly Zones:[/b] You can't summon indoors, in caves, walled cities, Skuldafn, Sovngarde, or in Apocrypha during Miraak's final fight (so a dead dragon can't softlock the boss). In Blackreach, the Forgotten Vale, and the Soul Cairn, vanilla Bend Will doesn't allow riding—your dragon will still fight beside you, just without riding.[/*]
+[*][b]Radiant Bounties:[/b] Wild dragons targeted by a bounty quest stay capturable, though that bounty won't finish since the dragon never died.[/*]
+[*][b]The Blades' Dragon Hunt:[/b] If you capture a dragon from its lair before Esbern sends you hunting, he may later pick that empty lair. If that happens, open the console and type [font=Courier New]setstage FreeformSkyHavenTempleB 20[/font] to count it as slain.[/*]
+[*][b]No Free Dragon Souls:[/b] Capturing never kills the dragon. Placed dragons are disabled and tucked away safely; dynamic ([font=Courier New]0xFF[/font]) spawns are deleted.[/*]
+[/list]
+[line]
+
+[size=4][b]Translating Dovahmon[/b][/size]
+Copy [font=Courier New]Data\SKSE\Plugins\Dovahmon_Translation_Template.ini[/font] to [font=Courier New]Dovahmon_Translation.ini[/font] (UTF-8), translate the text after each [font=Courier New]=[/font] while keeping [font=Courier New]{placeholders}[/font] and [font=Courier New]\n[/font] intact, and package it as a separate mod. Any missing lines fall back to English.
+
+[line]
+
+[size=4][b]FAQ[/b][/size]
+[list]
+[*][b]How do I make a dragon friendly to catch it?[/b]
+Hit it with [b]Bend Will[/b] (or any mod/spell that turns a dragon non-hostile), look at it or stand nearby, and press [b]K[/b].[/*]
+[*][b]Why did it refuse to capture a dragon?[/b]
+Story, unique, essential, quest, and conjured dragons are blocked by default. Check [font=Courier New]Dovahmon.log[/font] in [font=Courier New]Documents\My Games\Skyrim Special Edition\SKSE\[/font] for the exact reason.[/*]
+[*][b]What if I uninstall a mod that added one of my caught dragons?[/b]
+No crash—trying to summon it just tells you the plugin is missing, and you can release the slot normally.[/*]
+[/list]
+
+[size=4][b]Reporting Bugs[/b][/size]
+Drop a comment or bug report with your Skyrim version, what you were doing (worldspace + any dragon/riding mods), and your [font=Courier New]Dovahmon.log[/font] from [font=Courier New]Documents\My Games\Skyrim Special Edition\SKSE\[/font].
+
+[line]
+
+[b][size=4]Credits & Source Code[/size][/b]
+[list]
+[*][b]Source Code:[/b] [url=https://github.com/hasaryo/Dovahmon]github.com/hasaryo/Dovahmon[/url][/*]
+[*][b]CommonLibSSE-NG:[/b] Statically linked. Thanks to [url=https://github.com/alandtse]alandtse[/url] and the [url=https://github.com/alandtse/CommonLibVR]CommonLibSSE-NG[/url] contributors.[/*]
+[*][b]SKSE Menu Framework:[/b] Optional live settings via its header-only runtime API.[/*]
+[*]Thanks for [url=https://www.youtube.com/@TROUSY]TROUSY[/url] for the mod idea! Check his content![/*]
+[/list]
+[line]
+
+[center][b][size=4]Gotta catch 'em all, Dovahkiin! Enjoying Dovahmon? Leave a comment, endorse, or [url=https://ko-fi.com/hasaryoaaron]buy me a coffee![/url][/size][/b][/center]
